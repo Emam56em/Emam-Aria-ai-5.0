@@ -1,0 +1,6 @@
+{
+  "name": "Aria AI",
+  "description": "Aria AI 5.0 Phase 1 — Core AI Chat with animated AI orb, streaming Gemini responses, Bengali & multilingual support, and cloud chat history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

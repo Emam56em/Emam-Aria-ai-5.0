@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Aria AI</string>
+    <string name="aria_version_tag">5.0 • Phase 1</string>
+    <string name="new_chat">নতুন চ্যাট</string>
+    <string name="chat_history">চ্যাট ইতিহাস</string>
+    <string name="empty_history">এখনো কোনো চ্যাট ইতিহাস নেই। নতুন কথোপকথন শুরু করুন।</string>
+    <string name="greeting_headline">আমি Aria 5.0 — কীভাবে সাহায্য করতে পারি?</string>
+    <string name="greeting_subtext">বাংলা, ইংরেজি বা যেকোনো ভাষায় প্রশ্ন করুন। রিয়েল-টাইমে উত্তর পাবেন।</string>
+    <string name="composer_hint">Aria-কে কিছু জিজ্ঞাসা করুন...</string>
+    <string name="cd_open_history">চ্যাট ইতিহাস খুলুন</string>
+    <string name="cd_new_chat">নতুন চ্যাট শুরু করুন</string>
+    <string name="cd_send_message">বার্তা পাঠান</string>
+    <string name="cd_stop_generation">উত্তর থামান</string>
+    <string name="cd_aria_orb">Aria অ্যানিমেটেড এআই অরব</string>
+    <string name="cd_delete_session">সেশন মুছুন</string>
+    <string name="cd_copy_message">বার্তা কপি করুন</string>
+    <string name="retry_action">পুনরায় চেষ্টা করুন</string>
+    <string name="dismiss_action">বাতিল</string>
+    <string name="state_idle">প্রস্তুত</string>
+    <string name="state_thinking">চিন্তা করছি…</string>
+    <string name="state_speaking">উত্তর দিচ্ছি…</string>
+    <string name="state_error">ত্রুটি হয়েছে</string>
+    <string name="language_mode_label">ভাষা মোড</string>
+    <string name="copied_feedback">ক্লিপবোর্ডে কপি করা হয়েছে</string>
+    <string name="local_history_footer">Aria AI 5.0 • ডিভাইসে নিরাপদে সংরক্ষিত</string>
+</resources>

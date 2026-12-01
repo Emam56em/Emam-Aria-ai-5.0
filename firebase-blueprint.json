@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A persistent conversation session belonging to a user in Aria AI 5.0.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short conversation title."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Latest message preview snippet."
+        },
+        "languageMode": {
+          "type": "string",
+          "enum": ["AUTO", "BENGALI", "ENGLISH", "MULTILINGUAL"],
+          "description": "Preferred response language mode for this session."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "preview", "languageMode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or assistant message within a ChatSession.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID (denormalized for subcollection rule evaluation)."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent ChatSession document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content (supports Bengali and multilingual UTF-8)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COMPLETED", "ERROR"],
+          "description": "Delivery/generation status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "sessionId", "role", "content", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/ChatSession"
+      },
+      "description": "User-isolated chat sessions for Aria AI 5.0."
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages belonging to a user's chat session."
+    }
+  }
+}
