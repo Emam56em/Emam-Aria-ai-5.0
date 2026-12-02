@@ -5,7 +5,7 @@ import android.content.Intent
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.core.ai.AriaBrain
-import com.example.core.appcheck.configureAppCheck
+import com.example.core.appcheck.persistDebugToken
 import com.example.core.data.RoomChatHistoryRepository
 import com.example.core.data.local.AriaDatabase
 import com.example.core.model.ChatMessage
@@ -15,7 +15,6 @@ import com.example.core.model.OrbState
 import com.example.feature.chat.AiStreamUiState
 import com.example.feature.chat.ChatViewModel
 import com.example.feature.chat.UiState
-import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -135,21 +134,10 @@ class ExampleRobolectricTest {
     @Test
     fun `configureAppCheck persists debug token synchronously when provided in intent`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(
-                context,
-                com.google.firebase.FirebaseOptions.Builder()
-                    .setApplicationId("1:20416351266:android:ad961882273c9d27130e7b")
-                    .setApiKey("AIzaSyDummyTestKeyForRobolectric1234567890")
-                    .setProjectId("methodical-mark-458215-v4")
-                    .build()
-            )
-        }
         val testToken = "test-debug-token-12345"
+        val persistenceKey = "robolectric-test-app"
         val intent = Intent().putExtra("FIREBASE_APPCHECK_DEBUG_TOKEN", testToken)
-        configureAppCheck(context, intent)
-
-        val persistenceKey = FirebaseApp.getInstance().persistenceKey
+        assertTrue(persistDebugToken(context, persistenceKey, intent))
         val prefs = context.getSharedPreferences(
             "com.google.firebase.appcheck.debug.store.$persistenceKey",
             Context.MODE_PRIVATE
