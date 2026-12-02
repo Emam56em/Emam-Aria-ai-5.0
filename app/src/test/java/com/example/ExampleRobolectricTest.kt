@@ -2,6 +2,8 @@ package com.example
 
 import android.content.Context
 import android.content.Intent
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.core.ai.AriaBrain
@@ -134,6 +136,16 @@ class ExampleRobolectricTest {
     @Test
     fun `configureAppCheck persists debug token synchronously when provided in intent`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            FirebaseApp.initializeApp(
+                context,
+                FirebaseOptions.Builder()
+                    .setApplicationId("1:20416351266:android:ad961882273c9d27130e7b")
+                    .setApiKey("AIzaSyDummyTestKeyForRobolectric1234567890")
+                    .setProjectId("methodical-mark-458215-v4")
+                    .build()
+            )
+        }
         val testToken = "test-debug-token-12345"
         val persistenceKey = "robolectric-test-app"
         val intent = Intent().putExtra("FIREBASE_APPCHECK_DEBUG_TOKEN", testToken)
