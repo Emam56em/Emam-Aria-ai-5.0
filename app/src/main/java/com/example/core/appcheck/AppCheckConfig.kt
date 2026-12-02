@@ -15,6 +15,15 @@ private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store
 private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_SECRET"
 private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 
+/** Persists the supplied debug token before the App Check debug provider is installed. */
+internal fun persistDebugToken(context: Context, persistenceKey: String, intent: Intent?): Boolean {
+    val debugToken = intent?.getStringExtra(DEBUG_TOKEN_EXTRA)
+    if (debugToken.isNullOrEmpty()) return false
+    val prefs = context.getSharedPreferences("$DEBUG_STORE_PREFIX$persistenceKey", Context.MODE_PRIVATE)
+    // commit() is intentional: the debug provider reads this value immediately.
+    return prefs.edit().putString(DEBUG_SECRET_KEY, debugToken).commit()
+}
+
 fun configureAppCheck(context: Context, intent: Intent?) {
     try {
         if (FirebaseApp.getApps(context).isEmpty()) {
@@ -24,15 +33,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         if (BuildConfig.DEBUG) {
             val debugToken = intent?.getStringExtra(DEBUG_TOKEN_EXTRA)
             if (!debugToken.isNullOrEmpty()) {
-                val persistenceKey = FirebaseApp.getInstance().persistenceKey
-                val prefs = context.getSharedPreferences(
-                    "$DEBUG_STORE_PREFIX$persistenceKey",
-                    Context.MODE_PRIVATE
-                )
-                // Synchronous commit() ensures DebugAppCheckProviderFactory reads the token immediately.
-                prefs.edit()
-                    .putString(DEBUG_SECRET_KEY, debugToken)
-                    .commit()
+                persistDebugToken(context, FirebaseApp.getInstance().persistenceKey, intent)
                 Log.d(TAG, "App Check debug secret configured successfully.")
             } else {
                 Log.w(TAG, "No debug token found in Intent extra.")
